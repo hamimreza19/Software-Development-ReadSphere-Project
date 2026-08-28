@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - ReadSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <button class="nav-toggle" id="navToggle">☰</button>
+      <a href="index.html" class="nav-logo">ReadSphere</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="library.html" class="nav-link">Library</a>
+        <a href="bookmarks.html" class="nav-link auth-only hidden">Bookmarks</a>
+        <a href="favorites.html" class="nav-link auth-only hidden">Favorites</a>
+        <a href="statistics.html" class="nav-link auth-only hidden">Statistics</a>
+        <a href="history.html" class="nav-link auth-only hidden">History</a>
+        <a href="leaderboard.html" class="nav-link auth-only hidden">Leaderboard</a>
+        <a href="admin.html" class="nav-link admin-only hidden">Admin</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-sm btn-outline guest-only">Login</a>
+        <a href="register.html" class="btn btn-sm btn-primary guest-only">Register</a>
+        <button class="btn btn-sm btn-outline auth-only hidden" id="logoutBtn">Logout</button>
+        <div class="nav-user auth-only hidden" id="navUser"><a href="profile.html" class="nav-link"
+            id="navUserName"></a></div>
+        <a href="cart.html" class="nav-cart auth-only hidden"><span class="nav-cart-link">🛒 Cart</span><span
+            class="cart-badge" id="cartBadge" style="display:none"></span></a>
+        <div class="nav-notif auth-only hidden">
+          <button class="btn btn-sm btn-ghost" id="notifBell">🔔</button>
+          <span class="notif-badge" id="notifBadge"></span>
+          <div class="notif-dropdown" id="notifDropdown"></div>
+        </div>
+        <button class="theme-toggle-btn" id="themeToggle">🌙</button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header"><span class="nav-logo">ReadSphere</span><button class="mobile-menu-close"
+        id="mobileMenuClose">✕</button></div>
+    <nav class="mobile-menu-links">
+      <a href="index.html" class="mobile-menu-link">🏠 Home</a>
+      <a href="library.html" class="mobile-menu-link">📚 Library</a>
+      <a href="cart.html" class="mobile-menu-link auth-only hidden">🛒 Cart</a>
+      <a href="orders.html" class="mobile-menu-link auth-only hidden">📦 Orders</a>
+      <a href="bookmarks.html" class="mobile-menu-link auth-only hidden">🔖 Bookmarks</a>
+      <a href="favorites.html" class="mobile-menu-link auth-only hidden">❤️ Favorites</a>
+      <a href="statistics.html" class="mobile-menu-link auth-only hidden">📊 Statistics</a>
+      <a href="history.html" class="mobile-menu-link auth-only hidden">📜 History</a>
+      <a href="leaderboard.html" class="mobile-menu-link auth-only hidden">🏆 Leaderboard</a>
+      <a href="admin.html" class="mobile-menu-link admin-only hidden">⚙️ Admin</a>
+      <a href="about.html" class="mobile-menu-link">ℹ️ About</a>
+      <a href="profile.html" class="mobile-menu-link auth-only hidden">👤 Profile</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <a href="login.html" class="btn btn-outline btn-full guest-only">Login</a>
+      <a href="register.html" class="btn btn-primary btn-full guest-only">Register</a>
+      <button class="btn btn-outline btn-full auth-only hidden" id="mobileLogoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="container">
+      <div class="settings-pro-layout">
+
+        <aside class="settings-nav">
+          <div class="settings-nav-header">
+            <h1 class="settings-nav-title">Settings</h1>
+            <p class="settings-nav-subtitle">Manage your account preferences</p>
+          </div>
+          <nav class="settings-nav-list">
+            <a href="#appearance" class="settings-nav-item active" data-section="appearance">
+              <span class="settings-nav-icon">🎨</span>
+              <span class="settings-nav-text">Appearance</span>
+            </a>
+            <a href="#reader" class="settings-nav-item" data-section="reader">
+              <span class="settings-nav-icon">📖</span>
+              <span class="settings-nav-text">Reader</span>
+            </a>
+            <a href="#accessibility" class="settings-nav-item" data-section="accessibility">
+              <span class="settings-nav-icon">♿</span>
+              <span class="settings-nav-text">Accessibility</span>
+            </a>
+            <a href="#notifications" class="settings-nav-item" data-section="notifications">
+              <span class="settings-nav-icon">🔔</span>
+              <span class="settings-nav-text">Notifications</span>
+            </a>
+            <a href="#shortcuts" class="settings-nav-item" data-section="shortcuts">
+              <span class="settings-nav-icon">⌨️</span>
+              <span class="settings-nav-text">Shortcuts</span>
+            </a>
+            <a href="#account" class="settings-nav-item" data-section="account">
+              <span class="settings-nav-icon">👤</span>
+              <span class="settings-nav-text">Account</span>
+            </a>
+          </nav>
+        </aside>
+
+        <div class="settings-content">
+
+          <div class="settings-panel" id="appearance">
+            <div class="settings-panel-header">
+              <div class="settings-panel-icon">🎨</div>
+              <div>
+                <h2 class="settings-panel-title">Appearance</h2>
+                <p class="settings-panel-desc">Choose your preferred theme and accent color</p>
+              </div>
+            </div>
+            <div class="settings-panel-body">
+              <div class="theme-selector">
+                <button class="theme-card" data-theme="dark">
+                  <div class="theme-card-preview theme-preview-dark">
+                    <div class="theme-preview-bar"></div>
+                    <div class="theme-preview-content">
+                      <div class="theme-preview-line"></div>
+                      <div class="theme-preview-line short"></div>
+                    </div>
+                  </div>
+                  <span class="theme-card-label">🌙 Dark</span>
+                </button>
+                <button class="theme-card" data-theme="light">
+                  <div class="theme-card-preview theme-preview-light">
+                    <div class="theme-preview-bar light"></div>
+                    <div class="theme-preview-content">
+                      <div class="theme-preview-line light"></div>
+                      <div class="theme-preview-line short light"></div>
+                    </div>
+                  </div>
+                  <span class="theme-card-label">☀️ Light</span>
+                </button>
+              </div>
+              <div class="accent-color-display">
+                <span class="accent-label">Current Accent</span>
+                <div class="accent-swatch" id="accentSwatch"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="reader">
+            <div class="settings-panel-header">
+              <div class="settings-panel-icon">📖</div>
+              <div>
+                <h2 class="settings-panel-title">Reader Preferences</h2>
+                <p class="settings-panel-desc">Adjust font size, spacing, and reader width for comfortable reading</p>
+              </div>
+            </div>
+            <div class="settings-panel-body">
+              <div class="slider-setting">
+                <div class="slider-header">
+                  <label for="settingFontSize" class="slider-label">Font Size</label>
+                  <span class="slider-value" id="settingFontSizeVal">18px</span>
+                </div>
+                <input type="range" id="settingFontSize" min="14" max="28" value="18" class="settings-range">
+                <div class="slider-range-labels"><span>14px</span><span>28px</span></div>
+              </div>
+              <div class="slider-setting">
+                <div class="slider-header">
+                  <label for="settingLineHeight" class="slider-label">Line Height</label>
+                  <span class="slider-value" id="settingLineHeightVal">1.8</span>
+                </div>
+                <input type="range" id="settingLineHeight" min="12" max="30" value="18" class="settings-range">
+                <div class="slider-range-labels"><span>1.2</span><span>3.0</span></div>
+              </div>
+              <div class="slider-setting">
+                <div class="slider-header">
+                  <label for="settingWidth" class="slider-label">Reader Width</label>
+                  <span class="slider-value" id="settingWidthVal">800px</span>
+                </div>
+                <input type="range" id="settingWidth" min="500" max="1000" value="800" step="50" class="settings-range">
+                <div class="slider-range-labels"><span>500px</span><span>1000px</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="accessibility">
+            <div class="settings-panel-header">
+              <div class="settings-panel-icon">♿</div>
+              <div>
+                <h2 class="settings-panel-title">Accessibility</h2>
+                <p class="settings-panel-desc">Enhance readability and reduce visual strain</p>
+              </div>
+            </div>
+            <div class="settings-panel-body">
+              <div class="toggle-setting">
+                <div class="toggle-info">
+                  <span class="toggle-label">Reduce Motion</span>
+                  <span class="toggle-desc">Minimize animations and transitions throughout the interface</span>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" id="settingReduceMotion"><span
+                    class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-setting">
+                <div class="toggle-info">
+                  <span class="toggle-label">High Contrast</span>
+                  <span class="toggle-desc">Increase color contrast for better visibility</span>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" id="settingHighContrast"><span
+                    class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-setting">
+                <div class="toggle-info">
+                  <span class="toggle-label">Dyslexia-Friendly Font</span>
+                  <span class="toggle-desc">Use OpenDyslexic font for improved readability</span>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" id="settingDyslexiaFont"><span
+                    class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="notifications">
+            <div class="settings-panel-header">
+              <div class="settings-panel-icon">🔔</div>
+              <div>
+                <h2 class="settings-panel-title">Notifications</h2>
+                <p class="settings-panel-desc">Manage how you receive updates and reminders</p>
+              </div>
+            </div>
+            <div class="settings-panel-body">
+              <div class="toggle-setting">
+                <div class="toggle-info">
+                  <span class="toggle-label">Email Notifications</span>
+                  <span class="toggle-desc">Receive book recommendations and updates via email</span>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" id="settingEmailNotifications" checked><span
+                    class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-setting">
+                <div class="toggle-info">
+                  <span class="toggle-label">Push Notifications</span>
+                  <span class="toggle-desc">Get instant alerts in your browser</span>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" id="settingPushNotifications" checked><span
+                    class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-setting">
+                <div class="toggle-info">
+                  <span class="toggle-label">Reading Reminders</span>
+                  <span class="toggle-desc">Daily reminders to continue your reading streak</span>
+                </div>
+                <label class="toggle-switch"><input type="checkbox" id="settingReadingReminders" checked><span
+                    class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="shortcuts">
+            <div class="settings-panel-header">
+              <div class="settings-panel-icon">⌨️</div>
+              <div>
+                <h2 class="settings-panel-title">Keyboard Shortcuts</h2>
+                <p class="settings-panel-desc">Navigate faster with keyboard shortcuts</p>
+              </div>
+            </div>
+            <div class="settings-panel-body">
+              <div class="shortcuts-grid">
+                <div class="shortcut-row">
+                  <div class="shortcut-info"><span class="shortcut-action">Previous Page</span></div>
+                  <div class="shortcut-keys"><kbd>←</kbd></div>
+                </div>
+                <div class="shortcut-row">
+                  <div class="shortcut-info"><span class="shortcut-action">Next Page</span></div>
+                  <div class="shortcut-keys"><kbd>→</kbd></div>
+                </div>
+                <div class="shortcut-row">
+                  <div class="shortcut-info"><span class="shortcut-action">Zoom In</span></div>
+                  <div class="shortcut-keys"><kbd>+</kbd></div>
+                </div>
+                <div class="shortcut-row">
+                  <div class="shortcut-info"><span class="shortcut-action">Zoom Out</span></div>
+                  <div class="shortcut-keys"><kbd>-</kbd></div>
+                </div>
+                <div class="shortcut-row">
+                  <div class="shortcut-info"><span class="shortcut-action">Toggle Fullscreen</span></div>
+                  <div class="shortcut-keys"><kbd>F</kbd></div>
+                </div>
+                <div class="shortcut-row">
+                  <div class="shortcut-info"><span class="shortcut-action">Add Bookmark</span></div>
+                  <div class="shortcut-keys"><kbd>B</kbd></div>
+                </div>
+                <div class="shortcut-row">
+                  <div class="shortcut-info"><span class="shortcut-action">Highlight Text</span></div>
+                  <div class="shortcut-keys"><kbd>H</kbd></div>
+                </div>
+                <div class="shortcut-row">
+                  <div class="shortcut-info"><span class="shortcut-action">Add Note</span></div>
+                  <div class="shortcut-keys"><kbd>N</kbd></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" id="account">
+            <div class="settings-panel-header">
+              <div class="settings-panel-icon">👤</div>
+              <div>
+                <h2 class="settings-panel-title">Account</h2>
+                <p class="settings-panel-desc">Manage your account settings and profile</p>
+              </div>
+            </div>
+            <div class="settings-panel-body">
+              <div class="account-links">
+                <a href="profile.html" class="account-link-card">
+                  <div class="account-link-icon">🖼️</div>
+                  <div class="account-link-info">
+                    <span class="account-link-title">Profile Picture</span>
+                    <span class="account-link-desc">Upload and manage your avatar</span>
+                  </div>
+                  <span class="account-link-arrow">→</span>
+                </a>
+                <a href="profile.html" class="account-link-card">
+                  <div class="account-link-icon">🔒</div>
+                  <div class="account-link-info">
+                    <span class="account-link-title">Change Password</span>
+                    <span class="account-link-desc">Update your account password</span>
+                  </div>
+                  <span class="account-link-arrow">→</span>
+                </a>
+              </div>
+              <div class="danger-zone">
+                <h3 class="danger-zone-title">Danger Zone</h3>
+                <p class="danger-zone-desc">Once you delete your account, there is no going back. Please be certain.</p>
+                <button class="btn btn-danger" id="deleteAccountBtn">Delete Account</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">ReadSphere Digital Library &copy; 2026
+        <br>
+        Made by Hamim Reza.
+      </p>
+    </div>
+  </footer>
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal" id="modalContent"></div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var navItems = document.querySelectorAll('.settings-nav-item');
+      var sections = document.querySelectorAll('.settings-panel');
+      function setActive(id) { navItems.forEach(function (n) { n.classList.toggle('active', n.dataset.section === id) }) }
+      navItems.forEach(function (n) { n.addEventListener('click', function (e) { e.preventDefault(); var t = document.getElementById(n.dataset.section); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }) }) });
+      if (window.IntersectionObserver) {
+        var obs = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id) }) }, { rootMargin: '-100px 0px -60% 0px', threshold: 0 });
+        sections.forEach(function (s) { obs.observe(s) });
+      }
+    });
+  </script>
+</body>
+
+</html>

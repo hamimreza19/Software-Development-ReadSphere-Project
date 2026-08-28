@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReadSphere - Digital Library</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar nf-transparent" id="mainNavbar">
+        <div class="nav-container">
+            <button class="nav-toggle" id="navToggle">☰</button>
+            <a href="index.html" class="nav-logo">ReadSphere</a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="library.html" class="nav-link">Library</a>
+                <a href="bookmarks.html" class="nav-link auth-only hidden">Bookmarks</a>
+                <a href="favorites.html" class="nav-link auth-only hidden">Favorites</a>
+                <a href="statistics.html" class="nav-link auth-only hidden">Statistics</a>
+                <a href="history.html" class="nav-link auth-only hidden">History</a>
+                <a href="leaderboard.html" class="nav-link auth-only hidden">Leaderboard</a>
+                <a href="admin.html" class="nav-link admin-only hidden">Admin</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-sm btn-outline guest-only">Login</a>
+                <a href="register.html" class="btn btn-sm btn-primary guest-only">Register</a>
+                <button class="btn btn-sm btn-outline auth-only hidden" id="logoutBtn">Logout</button>
+                <div class="nav-user auth-only hidden" id="navUser"><a href="profile.html" class="nav-link"
+                        id="navUserName"></a></div>
+                <a href="cart.html" class="nav-cart auth-only hidden"><span class="nav-cart-link">🛒 Cart</span><span
+                        class="cart-badge" id="cartBadge" style="display:none"></span></a>
+                <div class="nav-notif auth-only hidden">
+                    <button class="btn btn-sm btn-ghost" id="notifBell">🔔</button>
+                    <span class="notif-badge" id="notifBadge"></span>
+                    <div class="notif-dropdown" id="notifDropdown"></div>
+                </div>
+                <button class="theme-toggle-btn" id="themeToggle">🌙</button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header"><span class="nav-logo">ReadSphere</span><button class="mobile-menu-close"
+                id="mobileMenuClose">✕</button></div>
+        <nav class="mobile-menu-links">
+            <a href="index.html" class="mobile-menu-link">🏠 Home</a>
+            <a href="library.html" class="mobile-menu-link">📚 Library</a>
+            <a href="cart.html" class="mobile-menu-link auth-only hidden">🛒 Cart</a>
+            <a href="orders.html" class="mobile-menu-link auth-only hidden">📦 Orders</a>
+            <a href="bookmarks.html" class="mobile-menu-link auth-only hidden">🔖 Bookmarks</a>
+            <a href="favorites.html" class="mobile-menu-link auth-only hidden">❤️ Favorites</a>
+            <a href="statistics.html" class="mobile-menu-link auth-only hidden">📊 Statistics</a>
+            <a href="history.html" class="mobile-menu-link auth-only hidden">📜 History</a>
+            <a href="leaderboard.html" class="mobile-menu-link auth-only hidden">🏆 Leaderboard</a>
+            <a href="admin.html" class="mobile-menu-link admin-only hidden">⚙️ Admin</a>
+            <a href="about.html" class="mobile-menu-link">ℹ️ About</a>
+            <a href="profile.html" class="mobile-menu-link auth-only hidden">👤 Profile</a>
+        </nav>
+        <div class="mobile-menu-footer">
+            <a href="login.html" class="btn btn-outline btn-full guest-only">Login</a>
+            <a href="register.html" class="btn btn-primary btn-full guest-only">Register</a>
+            <button class="btn btn-outline btn-full auth-only hidden" id="mobileLogoutBtn">Logout</button>
+        </div>
+    </div>
+    <main>
+        <section class="nf-hero" id="nfHero">
+            <div class="nf-hero-bg" id="nfHeroBg"></div>
+            <div class="nf-hero-overlay"></div>
+            <div class="nf-hero-content" id="nfHeroContent">
+                <span class="nf-hero-badge">★ FEATURED</span>
+                <h1 class="nf-hero-title" id="nfHeroTitle">Loading...</h1>
+                <p class="nf-hero-desc" id="nfHeroDesc"></p>
+                <div class="nf-hero-meta" id="nfHeroMeta"></div>
+                <div class="nf-hero-actions">
+                    <button class="nf-btn-read" id="nfHeroReadBtn">▶ Read Now</button>
+                    <button class="nf-btn-info" id="nfHeroInfoBtn">More Info</button>
+                </div>
+            </div>
+            <div class="nf-hero-fade"></div>
+        </section>
+        <div class="nf-content-rows">
+            <section class="nf-row">
+                <div class="nf-row-header">
+                    <h2 class="nf-row-title">Trending Now</h2>
+                    <a href="library.html?sort=rating" class="nf-row-see-all">See All →</a>
+                </div>
+                <div class="nf-row-wrap">
+                    <button class="nf-arrow nf-arrow-left" onclick="scrollNfRow('trendingSlider',-1)">‹</button>
+                    <div class="nf-row-slider" id="trendingSlider">
+                        <div class="nf-row-loading">
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                        </div>
+                    </div>
+                    <button class="nf-arrow nf-arrow-right" onclick="scrollNfRow('trendingSlider',1)">›</button>
+                </div>
+            </section>
+            <section class="nf-row">
+                <div class="nf-row-header">
+                    <h2 class="nf-row-title">New Arrivals</h2>
+                    <a href="library.html?sort=created_at" class="nf-row-see-all">See All →</a>
+                </div>
+                <div class="nf-row-wrap">
+                    <button class="nf-arrow nf-arrow-left" onclick="scrollNfRow('newArrivalsSlider',-1)">‹</button>
+                    <div class="nf-row-slider" id="newArrivalsSlider">
+                        <div class="nf-row-loading">
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                        </div>
+                    </div>
+                    <button class="nf-arrow nf-arrow-right" onclick="scrollNfRow('newArrivalsSlider',1)">›</button>
+                </div>
+            </section>
+            <section class="nf-row">
+                <div class="nf-row-header">
+                    <h2 class="nf-row-title">Top Rated</h2>
+                    <a href="library.html?sort=rating&order=desc" class="nf-row-see-all">See All →</a>
+                </div>
+                <div class="nf-row-wrap">
+                    <button class="nf-arrow nf-arrow-left" onclick="scrollNfRow('topRatedSlider',-1)">‹</button>
+                    <div class="nf-row-slider" id="topRatedSlider">
+                        <div class="nf-row-loading">
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                            <div class="nf-skel-card"></div>
+                        </div>
+                    </div>
+                    <button class="nf-arrow nf-arrow-right" onclick="scrollNfRow('topRatedSlider',1)">›</button>
+                </div>
+            </section>
+            <div id="nfCategoryRows"></div>
+            <section class="nf-row" id="continueRow" style="display:none">
+                <div class="nf-row-header">
+                    <h2 class="nf-row-title">Continue Reading</h2>
+                </div>
+                <div class="nf-row-wrap">
+                    <button class="nf-arrow nf-arrow-left" onclick="scrollNfRow('continueSlider',-1)">‹</button>
+                    <div class="nf-row-slider" id="continueSlider"></div>
+                    <button class="nf-arrow nf-arrow-right" onclick="scrollNfRow('continueSlider',1)">›</button>
+                </div>
+            </section>
+        </div>
+        <footer class="footer">
+            <div class="container">
+                <p class="footer-text">ReadSphere Digital Library &copy; 2026
+                    <br>
+                    Made by Hamim Reza.
+                </p>
+            </div>
+        </footer>
+    </main>
+    <div class="toast-container" id="toastContainer"></div>
+    <div class="modal-overlay" id="modalOverlay" style="display:none">
+        <div class="modal" id="modalContent"></div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
